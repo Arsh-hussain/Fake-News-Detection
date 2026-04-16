@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fake News Detector - Final Year Project</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1><span class="icon">📰</span>Fake News Detector</h1>
+      <p>
+        Enter a news headline or article text. This demo uses simple
+        rule-based checks (clickbait words, excessive capitals, punctuation)
+        to estimate how likely it is to be <strong>fake</strong>.
+      </p>
+    </header>
+
+    <div class="layout">
+      <!-- LEFT: INPUT -->
+      <section class="card">
+        <h2>News Input</h2>
+        <label for="newsText">Paste or type your news text:</label>
+        <textarea
+          id="newsText"
+          placeholder="Example: BREAKING: Government to give every citizen ₹10 lakh tomorrow for free..."
+        ></textarea>
+
+        <div class="controls">
+          <button class="btn-primary" onclick="analyzeNews()">
+            🔍 Analyze News
+          </button>
+
+          <div class="sample-group">
+            <button class="btn-secondary" onclick="loadSample('fake')">
+              Load Fake Example
+            </button>
+            <button class="btn-secondary" onclick="loadSample('real')">
+              Load Real Example
+            </button>
+            <button class="btn-secondary" onclick="clearText()">
+              Clear
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: RESULT -->
+      <section class="card">
+        <div class="result-header">
+          <h2>Result</h2>
+          <span id="predLabel" class="result-label uncertain">
+            No analysis yet
+          </span>
+        </div>
+
+        <div class="bar-wrapper">
+          <div class="bar-track">
+            <div id="scoreBar" class="bar-fill"></div>
+          </div>
+          <div class="legend">
+            <span>More Real</span>
+            <span>More Fake</span>
+          </div>
+        </div>
+
+        <p class="score-pill">
+          Fake-likelihood score:
+          <strong id="scoreValue">0%</strong>
+        </p>
+
+        <ul id="reasonList" class="reason-list">
+          <li>Type some text and click “Analyze News” to see the explanation.</li>
+        </ul>
+
+        <p class="muted" style="margin-top: 6px;">
+          Note: This is a simple rule-based demo for educational purposes.
+          A real system would use machine learning and large datasets.
+        </p>
+      </section>
+    </div>
+
+  
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
